@@ -77,7 +77,7 @@ static void prv_day_bar(GContext *ctx, int width) {
 
 // The number of days left, black in a white box at the top right.
 static void prv_countdown(GContext *ctx, int days) {
-  char text[5];
+  char text[12];
   snprintf(text, sizeof(text), "%d", days);
   int wide = -2;
   for (const char *c = text; *c; c++) {
