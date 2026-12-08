@@ -17,7 +17,7 @@ def face(hour, minute, quarters, days=None, place='top', rise=516, sets=989, moo
     spoken = (hour + (rounded >= 4)) % 12
     s.paste(255, (0, 25), gen.phrase(rounded, spoken))
 
-    width = 101 if days is not None and place == 'top' else 138
+    width = 138 if days is None or place != 'top' else (113 if days < 10 else 101)
     d.rectangle([3, 5, 3 + width - 1, 20], outline=255)
     a, b = 3 + rise * width // 1440, 3 + sets * width // 1440
     d.rectangle([a, 5, b - 1, 20], fill=255)
@@ -35,11 +35,16 @@ def face(hour, minute, quarters, days=None, place='top', rise=516, sets=989, moo
 
     if days is not None:
         x0, y0 = (109, 3) if place == 'top' else (109, 130)
-        d.rounded_rectangle([x0, y0, x0 + 32, y0 + 19], 4, fill=255)
+        size = 33
+        if days < 10 and place == 'top':
+            x0, size = 121, 21
+            d.ellipse([121, 3, 141, 23], fill=255)
+        else:
+            d.rounded_rectangle([x0, y0, x0 + 32, y0 + 19], 4, fill=255)
         sheet = gen.digits().convert('L')
         text = str(days)
         wide = sum((5 if c == '1' else 9) + 2 for c in text) - 2
-        x = x0 + (33 - wide) // 2
+        x = x0 + (size - wide) // 2
         for c in text:
             w = 5 if c == '1' else 9
             left = int(c) * 14 + (9 - w) // 2

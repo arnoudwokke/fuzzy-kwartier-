@@ -75,7 +75,8 @@ static void prv_day_bar(GContext *ctx, int width) {
   graphics_fill_rect(ctx, GRect(now, BAR_Y - 3, 2, BAR_H + 6), 0, GCornerNone);
 }
 
-// The number of days left, black in a white box at the top right.
+// The number of days left, black on white at the top right: a circle for one
+// digit, a box for more.
 static void prv_countdown(GContext *ctx, int days) {
   char text[12];
   snprintf(text, sizeof(text), "%d", days);
@@ -84,9 +85,14 @@ static void prv_countdown(GContext *ctx, int days) {
     wide += (*c == '1' ? 5 : 9) + 2;
   }
   graphics_context_set_fill_color(ctx, GColorWhite);
-  graphics_fill_rect(ctx, GRect(109, BAR_Y - 2, 33, BAR_H + 4), 4, GCornersAll);
+  const int left = days < 10 ? 121 : 109;
+  if (days < 10) {
+    graphics_fill_circle(ctx, GPoint(131, BAR_Y + BAR_H / 2), 10);
+  } else {
+    graphics_fill_rect(ctx, GRect(left, BAR_Y - 2, 33, BAR_H + 4), 4, GCornersAll);
+  }
   graphics_context_set_compositing_mode(ctx, GCompOpClear);     // paint black
-  int x = 109 + (33 - wide) / 2;
+  int x = left + ((days < 10 ? 21 : 33) - wide) / 2;
   for (const char *c = text; *c && s_digits; c++) {
     const int n = *c - '0';
     const int w = n == 1 ? 5 : 9;
@@ -138,7 +144,8 @@ static void prv_draw(Layer *layer, GContext *ctx) {
     return;
   }
   const int days = logic_days_left(s_now.tm_year + 1900, s_now.tm_mon + 1, s_now.tm_mday, s_target);
-  prv_day_bar(ctx, days >= 0 ? 101 : 138);
+  // the bar takes the room the countdown leaves
+  prv_day_bar(ctx, days < 0 ? 138 : (days < 10 ? 113 : 101));
   if (days >= 0) {
     prv_countdown(ctx, days);
   }
