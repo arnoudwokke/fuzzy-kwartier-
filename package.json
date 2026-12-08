@@ -1,0 +1,768 @@
+{
+  "name": "arnouds-fuzzy-time",
+  "author": "Arnoud",
+  "version": "2.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Arnouds Fuzzy Time",
+    "uuid": "7c76e57a-b5ad-47d8-834f-1fc00205c5f3",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "flint"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "location",
+      "configurable"
+    ],
+    "messageKeys": [
+      "SUNRISE",
+      "SUNSET",
+      "REQUEST",
+      "QUARTERS",
+      "TARGET"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "raw",
+          "name": "P00_00",
+          "file": "phrases/p00_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_01",
+          "file": "phrases/p00_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_02",
+          "file": "phrases/p00_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_03",
+          "file": "phrases/p00_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_04",
+          "file": "phrases/p00_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_05",
+          "file": "phrases/p00_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_06",
+          "file": "phrases/p00_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_07",
+          "file": "phrases/p00_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_08",
+          "file": "phrases/p00_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_09",
+          "file": "phrases/p00_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_10",
+          "file": "phrases/p00_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P00_11",
+          "file": "phrases/p00_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_00",
+          "file": "phrases/p01_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_01",
+          "file": "phrases/p01_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_02",
+          "file": "phrases/p01_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_03",
+          "file": "phrases/p01_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_04",
+          "file": "phrases/p01_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_05",
+          "file": "phrases/p01_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_06",
+          "file": "phrases/p01_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_07",
+          "file": "phrases/p01_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_08",
+          "file": "phrases/p01_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_09",
+          "file": "phrases/p01_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_10",
+          "file": "phrases/p01_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P01_11",
+          "file": "phrases/p01_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_00",
+          "file": "phrases/p02_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_01",
+          "file": "phrases/p02_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_02",
+          "file": "phrases/p02_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_03",
+          "file": "phrases/p02_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_04",
+          "file": "phrases/p02_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_05",
+          "file": "phrases/p02_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_06",
+          "file": "phrases/p02_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_07",
+          "file": "phrases/p02_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_08",
+          "file": "phrases/p02_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_09",
+          "file": "phrases/p02_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_10",
+          "file": "phrases/p02_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P02_11",
+          "file": "phrases/p02_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_00",
+          "file": "phrases/p03_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_01",
+          "file": "phrases/p03_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_02",
+          "file": "phrases/p03_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_03",
+          "file": "phrases/p03_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_04",
+          "file": "phrases/p03_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_05",
+          "file": "phrases/p03_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_06",
+          "file": "phrases/p03_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_07",
+          "file": "phrases/p03_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_08",
+          "file": "phrases/p03_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_09",
+          "file": "phrases/p03_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_10",
+          "file": "phrases/p03_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P03_11",
+          "file": "phrases/p03_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_00",
+          "file": "phrases/p04_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_01",
+          "file": "phrases/p04_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_02",
+          "file": "phrases/p04_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_03",
+          "file": "phrases/p04_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_04",
+          "file": "phrases/p04_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_05",
+          "file": "phrases/p04_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_06",
+          "file": "phrases/p04_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_07",
+          "file": "phrases/p04_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_08",
+          "file": "phrases/p04_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_09",
+          "file": "phrases/p04_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_10",
+          "file": "phrases/p04_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P04_11",
+          "file": "phrases/p04_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_00",
+          "file": "phrases/p05_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_01",
+          "file": "phrases/p05_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_02",
+          "file": "phrases/p05_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_03",
+          "file": "phrases/p05_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_04",
+          "file": "phrases/p05_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_05",
+          "file": "phrases/p05_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_06",
+          "file": "phrases/p05_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_07",
+          "file": "phrases/p05_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_08",
+          "file": "phrases/p05_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_09",
+          "file": "phrases/p05_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_10",
+          "file": "phrases/p05_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P05_11",
+          "file": "phrases/p05_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_00",
+          "file": "phrases/p06_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_01",
+          "file": "phrases/p06_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_02",
+          "file": "phrases/p06_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_03",
+          "file": "phrases/p06_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_04",
+          "file": "phrases/p06_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_05",
+          "file": "phrases/p06_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_06",
+          "file": "phrases/p06_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_07",
+          "file": "phrases/p06_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_08",
+          "file": "phrases/p06_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_09",
+          "file": "phrases/p06_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_10",
+          "file": "phrases/p06_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P06_11",
+          "file": "phrases/p06_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_00",
+          "file": "phrases/p07_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_01",
+          "file": "phrases/p07_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_02",
+          "file": "phrases/p07_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_03",
+          "file": "phrases/p07_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_04",
+          "file": "phrases/p07_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_05",
+          "file": "phrases/p07_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_06",
+          "file": "phrases/p07_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_07",
+          "file": "phrases/p07_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_08",
+          "file": "phrases/p07_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_09",
+          "file": "phrases/p07_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_10",
+          "file": "phrases/p07_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P07_11",
+          "file": "phrases/p07_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_00",
+          "file": "phrases/p08_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_01",
+          "file": "phrases/p08_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_02",
+          "file": "phrases/p08_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_03",
+          "file": "phrases/p08_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_04",
+          "file": "phrases/p08_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_05",
+          "file": "phrases/p08_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_06",
+          "file": "phrases/p08_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_07",
+          "file": "phrases/p08_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_08",
+          "file": "phrases/p08_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_09",
+          "file": "phrases/p08_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_10",
+          "file": "phrases/p08_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P08_11",
+          "file": "phrases/p08_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_00",
+          "file": "phrases/p09_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_01",
+          "file": "phrases/p09_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_02",
+          "file": "phrases/p09_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_03",
+          "file": "phrases/p09_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_04",
+          "file": "phrases/p09_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_05",
+          "file": "phrases/p09_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_06",
+          "file": "phrases/p09_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_07",
+          "file": "phrases/p09_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_08",
+          "file": "phrases/p09_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_09",
+          "file": "phrases/p09_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_10",
+          "file": "phrases/p09_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P09_11",
+          "file": "phrases/p09_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_00",
+          "file": "phrases/p10_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_01",
+          "file": "phrases/p10_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_02",
+          "file": "phrases/p10_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_03",
+          "file": "phrases/p10_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_04",
+          "file": "phrases/p10_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_05",
+          "file": "phrases/p10_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_06",
+          "file": "phrases/p10_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_07",
+          "file": "phrases/p10_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_08",
+          "file": "phrases/p10_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_09",
+          "file": "phrases/p10_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_10",
+          "file": "phrases/p10_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P10_11",
+          "file": "phrases/p10_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_00",
+          "file": "phrases/p11_00.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_01",
+          "file": "phrases/p11_01.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_02",
+          "file": "phrases/p11_02.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_03",
+          "file": "phrases/p11_03.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_04",
+          "file": "phrases/p11_04.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_05",
+          "file": "phrases/p11_05.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_06",
+          "file": "phrases/p11_06.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_07",
+          "file": "phrases/p11_07.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_08",
+          "file": "phrases/p11_08.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_09",
+          "file": "phrases/p11_09.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_10",
+          "file": "phrases/p11_10.bin"
+        },
+        {
+          "type": "raw",
+          "name": "P11_11",
+          "file": "phrases/p11_11.bin"
+        },
+        {
+          "type": "raw",
+          "name": "DIGITS",
+          "file": "phrases/digits.bin"
+        }
+      ]
+    }
+  }
+}
