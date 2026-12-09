@@ -50,6 +50,14 @@ def sizes(lines):
     raise ValueError(lines)
 
 
+def spread(d, text, f, width, left, y, box):
+    """The line from edge to edge: the letters are stretched wider, not spaced out."""
+    w, h = box[2] - box[0], box[3] - box[1]
+    line = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(line).text((-box[0], -box[1]), text, font=f, fill=255)
+    d._image.paste(255, (left, y), line.resize((width, h), Image.BOX).point(lambda v: 255 if v > 120 else 0))
+
+
 def phrase(step, hour):
     lines = [t.format(HOURS[hour]) for t in STEPS[step]]
     chosen = sizes(lines)
@@ -59,8 +67,7 @@ def phrase(step, hour):
     d = ImageDraw.Draw(im)
     y = (HIGH * S - tall) // 2
     for text, size, box in zip(lines, chosen, boxes):
-        x = (WIDE * S - (box[2] - box[0])) // 2
-        d.text((x - box[0], y - box[1]), text, font=font(size * S), fill=255)
+        spread(d, text, font(size * S), (WIDE - 3) * S, (WIDE * S - (WIDE - 3) * S) // 2, y, box)
         y += box[3] - box[1] + GAP * S
     return im.resize((WIDE, HIGH), Image.BOX).point(lambda v: 255 if v > 120 else 0).convert('1')
 
