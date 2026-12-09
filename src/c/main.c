@@ -178,9 +178,14 @@ static void prv_request(void) {
 
 static void prv_tick(struct tm *tick_time, TimeUnits changed) {
   prv_update(tick_time);
-  if (tick_time->tm_min == 0) {
+  // every hour, and every ten minutes as long as the times are not known
+  if (tick_time->tm_min == 0 || (s_sunrise < 0 && tick_time->tm_min % 10 == 0)) {
     prv_request();
   }
+}
+
+static void prv_first_request(void *data) {
+  prv_request();
 }
 
 // From the phone: sun times, and from the settings page QUARTERS and TARGET.
@@ -241,6 +246,7 @@ int main(void) {
 
   app_message_register_inbox_received(prv_received);
   app_message_open(96, 64);
+  app_timer_register(3000, prv_first_request, NULL);     // when the phone side is up
   tick_timer_service_subscribe(MINUTE_UNIT, prv_tick);
   unobstructed_area_service_subscribe((UnobstructedAreaHandlers){.change = prv_unobstructed}, NULL);
   app_event_loop();

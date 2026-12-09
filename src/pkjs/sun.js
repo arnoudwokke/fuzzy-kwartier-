@@ -27,10 +27,30 @@ function sunTimes(date, lat, lon) {
   };
 }
 
+// Sends the times; if the watch does not take them, tries again a few times.
+function deliver(message, tries) {
+  Pebble.sendAppMessage(message, function () {
+    console.log('Zonstijden aangekomen: ' + message.SUNRISE + ' ' + message.SUNSET);
+  }, function () {
+    console.log('Zonstijden niet aangekomen, nog ' + tries + ' keer');
+    if (tries > 0) {
+      setTimeout(function () { deliver(message, tries - 1); }, 3000);
+    }
+  });
+}
+
 function send(pos) {
-  var times = sunTimes(new Date(), pos.lat, pos.lon);
-  if (!times) return;
-  Pebble.sendAppMessage({ SUNRISE: times.rise, SUNSET: times.set });
+  var times;
+  try {
+    times = sunTimes(new Date(), pos.lat, pos.lon);
+  } catch (e) {
+    console.log('Zonstijden berekenen mislukt: ' + e);
+  }
+  if (!times) {
+    console.log('Geen zonsopgang of -ondergang op deze plek en dag');
+    return;
+  }
+  deliver({ SUNRISE: times.rise, SUNSET: times.set }, 5);
 }
 
 function lastPosition() {
@@ -42,6 +62,10 @@ function lastPosition() {
 }
 
 function update() {
+  if (!navigator.geolocation) {
+    send(lastPosition());
+    return;
+  }
   navigator.geolocation.getCurrentPosition(
     function (p) {
       var pos = { lat: p.coords.latitude, lon: p.coords.longitude };
